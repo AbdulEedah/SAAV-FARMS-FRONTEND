@@ -1,0 +1,177 @@
+/* ABOUT PAGE SPECIFIC STYLES */
+
+/* Page Header / Breadcrumb */
+.page-header {
+    background: linear-gradient(rgba(27, 43, 34, 0.8), rgba(27, 43, 34, 0.8)), 
+                url('https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&q=80&w=1200');
+    background-size: cover;
+    background-position: center;
+    padding: 100px 0;
+    text-align: center;
+    color: var(--white);
+}
+
+.page-header h1 {
+    font-size: 3.5rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.page-header p a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Mission & Vision Section */
+.mission-vision {
+    background-color: var(--primary);
+    padding: 80px 0;
+    color: var(--white);
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.mission-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 15px;
+    border-left: 5px solid var(--accent);
+}
+
+.mission-card i {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.mission-card h3 {
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+/* Value adjustments */
+.values .feature-grid {
+    margin-top: 0; /* Override the negative margin from landing page */
+}
+
+/* Navbar active link */
+.nav-links a.active {
+    color: var(--accent);
+}
+/* --- FARM GALLERY SECTION --- */
+
+.gallery-grid {
+    display: grid;
+    /* Creates a flexible grid where columns are at least 250px wide */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    /* Sets a fixed height for grid rows to allow for spanning */
+    grid-auto-rows: 200px;
+    gap: 20px;
+    /* Ensures the grid fills in gaps automatically */
+    grid-auto-flow: dense;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* --- ASYMMETRIC MASONRY SIZING --- */
+
+/* Makes specific items taller */
+.gallery-item.tall { 
+    grid-row: span 2; 
+}
+
+/* Makes specific items wider */
+.gallery-item.wide { 
+    grid-column: span 2; 
+}
+
+/* --- INTERACTIVE HOVER EFFECTS --- */
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* SAAV Primary Green with 70% opacity */
+    background: rgba(19, 78, 66, 0.75); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 2;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+.gallery-item .overlay i {
+    color: var(--accent); /* SAAV Gold */
+    font-size: 2.5rem;
+    transform: translateY(20px);
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .overlay i {
+    transform: translateY(0);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+
+@media (max-width: 768px) {
+    .gallery-grid {
+        /* Switch to 2 columns for tablets */
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 150px;
+    }
+    
+    .gallery-item.wide { 
+        grid-column: span 1; 
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-grid {
+        /* Single column for mobile phones */
+        grid-template-columns: 1fr;
+        grid-auto-rows: 250px;
+    }
+    
+    .gallery-item.tall { 
+        grid-row: span 1; 
+    }
+}
+
+/* Responsiveness for Mission Grid */
+@media (max-width: 768px) {
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-header h1 {
+        font-size: 2.5rem;
+    }
+}

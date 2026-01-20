@@ -1,0 +1,204 @@
+/* --- BOOKING PAGE SPECIFIC --- */
+
+.booking-section {
+    padding: 60px 8% 100px;
+    background-color: var(--grey);
+}
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* --- QUANTITY STEPPER (Thumb-Zone Logic) --- */
+.qty-stepper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.qty-btn {
+    width: 60px;
+    height: 60px;
+    background: var(--white);
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.qty-btn:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+#qtyInput {
+    width: 100px;
+    height: 60px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    color: var(--primary);
+}
+
+/* --- LOGISTICS BRANCHING (Radio Cards) --- */
+.logistics-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.radio-card {
+    cursor: pointer;
+    position: relative;
+}
+
+.radio-card input {
+    position: absolute;
+    opacity: 0;
+}
+
+.radio-content {
+    background: var(--white);
+    border: 2px solid #eee;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.radio-card input:checked + .radio-content {
+    border-color: var(--accent);
+    background: rgba(242, 169, 0, 0.05);
+}
+
+.radio-content i {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.radio-content span {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* --- LIVE CALCULATOR SUMMARY --- */
+.summary-card {
+    background: var(--primary);
+    color: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.summary-card h3 {
+    color: var(--accent);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.sum-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.wholesale-alert {
+    background: var(--accent);
+    color: var(--primary);
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.sum-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid var(--accent);
+}
+
+.reservation-timer {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #aaa;
+    text-align: center;
+}
+
+/* --- SEASONAL & INVENTORY SHIELD --- */
+.seasonal-warning {
+    margin-top: 10px;
+    padding: 10px;
+    background: #fff3cd;
+    color: #856404;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+.stock-warning {
+    color: #ff4d4d;
+    font-weight: 700;
+    display: block;
+    margin-top: 10px;
+}
+
+/* --- MOBILE RESPONSIVENESS (Engine Room Theory) --- */
+@media (max-width: 992px) {
+    .booking-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-section {
+        padding-bottom: 180px; /* Space for sticky mobile bar */
+    }
+
+    /* Sticky Mobile Summary Bar */
+    .booking-summary {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 2000;
+    }
+
+    .summary-card {
+        border-radius: 20px 20px 0 0;
+        padding: 20px 8%;
+        box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
+    }
+
+    .sum-row, .reservation-timer, hr {
+        display: none; /* Simplify mobile view */
+    }
+
+    .sum-total {
+        margin-top: 0;
+        padding-top: 0;
+        border: none;
+        align-items: center;
+    }
+}
